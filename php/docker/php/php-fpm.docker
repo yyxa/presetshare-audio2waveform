@@ -1,0 +1,9 @@
+FROM php:7.4-fpm
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+
+RUN install-php-extensions gd imagick exif @composer
+RUN apt-get update && \
+    apt-get -y install sox libsox-fmt-mp3 libsox-fmt-all libmad0 lame libmp3lame0 ffmpeg \
+        --no-install-recommends && \
+        apt-get clean && \
+        rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
